@@ -352,10 +352,13 @@ export default function OfferSite({ audience }) {
                 See packages
               </button>
             </div>
+            {/* VIDEOS HIDDEN until ready — uncomment to restore the hero video
             <VideoTile v={heroVid} hero />
+            */}
           </div>
         </section>
 
+        {/* WORK VIDEOS HIDDEN until ready — uncomment to restore
         {rest.length > 0 && (
           <section className="os-section" id="work">
             <div className="os-wrap">
@@ -367,6 +370,7 @@ export default function OfferSite({ audience }) {
             </div>
           </section>
         )}
+        */}
 
         <Packages tabs={cfg.tabs} onRequest={request} />
 
@@ -381,6 +385,7 @@ export default function OfferSite({ audience }) {
           </div>
         </section>
 
+        {/* HOW IT WORKS HIDDEN — packages only for now
         <section className="os-section">
           <div className="os-wrap">
             <p className="os-eyebrow">How it works</p>
@@ -392,6 +397,7 @@ export default function OfferSite({ audience }) {
             </ol>
           </div>
         </section>
+        */}
 
         {TESTIMONIALS.length > 0 && (
           <section className="os-section os-section--alt">

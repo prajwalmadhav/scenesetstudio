@@ -131,6 +131,7 @@ function EditingPanel({ onRequest }) {
         ))}
         <div className="os-table__row" role="row"><span>25 or more on a contract</span><span className="os-span2">Contact us</span></div>
       </div>
+      <p className="os-note">{EDITING.extraNote}</p>
       <p className="os-note">{EDITING.longForm}</p>
       <button type="button" className="os-btn os-btn--ghost" onClick={() => onRequest('Editing: 25+ videos on contract')}>
         Ask about a contract

@@ -75,6 +75,22 @@ export const PACKAGES = {
     ],
     price: 3500, priceMax: 4000, prefix: '', cta: 'Request a quote',
   },
+
+  // Restaurants & local businesses (one-time, no contract)
+  lb1: { tab: 'local', name: 'Pilot: 4 reels', includes: ['4 reels', 'Up to 2 hours on site', '$87.50 per reel', 'First booking only'], price: 350 },
+  lb2: { tab: 'local', name: 'Base: 4 reels', includes: ['4 reels', 'Up to 2 hours on site', '$112.50 per reel', 'From your second booking'], price: 450 },
+  lb3: { tab: 'local', name: 'Five reels', includes: ['5 reels', 'Up to 2 hours on site', '$100 per reel'], price: 500 },
+  lb4: { tab: 'local', name: 'Eight reels', badge: 'Recommended', includes: ['8 reels', '3 to 4 hours on site', '$75 per reel'], price: 600 },
+
+  // Hands-off marketing (monthly)
+  hm1: {
+    tab: 'marketing', name: 'Hands-off marketing: 6 videos', price: 1300, per: '/ month',
+    includes: ['6 videos a month (2 ads, 4 organic)', 'One shoot day a month', '3 to 4 seasonal or offer posters', 'One ad campaign a month, set up and scheduled', 'Ongoing SEO and Google profile work', 'Monthly planning call, idea approval and results review'],
+  },
+  hm2: {
+    tab: 'marketing', name: 'Hands-off marketing: 8 videos', price: 1500, per: '/ month',
+    includes: ['8 videos a month', 'One shoot day a month', '3 to 4 seasonal or offer posters', 'One ad campaign a month, set up and scheduled', 'Ongoing SEO and Google profile work', 'Monthly planning call, idea approval and results review'],
+  },
 }
 
 export const REAL_ESTATE_ADDON = 'Quick add-ons for agents who already have photos: walkthrough video only, or aerial only. Floor plans and 3D tours come later.'
@@ -119,6 +135,30 @@ export const TABS = {
     intro: 'Boutique, cinematic, film-look style. A small crew: a lead videographer, a photographer, and Prajwal directing and shooting highlights. Hours and days of coverage are agreed in writing before booking. Smaller weddings can be quoted on request.',
     pkgs: ['wd1'],
   },
+  local: {
+    label: 'Restaurants & local',
+    intro: 'For cafes, restaurants and small local businesses. One-time shoots with no contract. Rebook whenever you need, roughly every one to two months. Basic edits: simple cuts, music, captions and one clean transition, up to 30 seconds each, one round of small tweaks, footage from a single visit.',
+    pkgs: ['lb1', 'lb2', 'lb3', 'lb4'],
+    addons: [
+      'Extra reels on any package: $60 each. Bigger needs get a custom quote.',
+      'Polished or story-driven editing: priced separately',
+      'Content strategy, one-time shoot: $100 to $150 per shoot (not needed if you bring the concept, references and script)',
+      'Content strategy, ongoing: $150 to $200 a month, up to 12 videos',
+      'Ads, one campaign a month with scheduling and a short results note: $250 to $300 a month',
+      'Ads, active management with weekly tweaks and reporting: from $500 a month',
+      'Social media posting: $300 to $400 a month',
+      'Same-day or Friday-night posting: extra fee, or post it yourself',
+    ],
+  },
+  marketing: {
+    label: 'Monthly marketing',
+    intro: 'For local service businesses that want it all taken care of: ideas, one shoot day, editing, ads and SEO. One monthly price, 3-month minimum.',
+    pkgs: ['hm1', 'hm2'],
+    addons: [
+      'Ad spend is paid by you, on your own card',
+      'Daily social media posting is not included. Add it for $300 to $400 a month.',
+    ],
+  },
   editing: {
     label: 'Editing',
     intro: 'You shoot it, we edit it. Priced per video, and the rate drops as volume goes up. Introductory prices.',
@@ -140,13 +180,14 @@ export const EDITING = {
   basicDesc: 'Cut, captions, basic music',
   polishedDesc: 'Motion graphics and sound design',
   longForm: 'Long-form and podcast editing: from $250 for a 10-minute edit, custom quote beyond that.',
+  extraNote: 'Need a number in between? Extra videos are charged at your package rate. Add enough to reach the next package and the lower rate applies to every video.',
   contract: '25 or more videos on a contract: contact us.',
 }
 
 // ── Booking terms (shown on every page) ────────────────────
 export const TERMS = [
-  { k: 'Deposit', v: '30 to 50 percent to book a date, balance before final delivery. Exact amount confirmed in your quote.' },
-  { k: 'Revisions', v: 'Two rounds included on every edit. Extra rounds are charged.' },
+  { k: 'Deposit', v: '50 percent to book a date, balance before final delivery. This applies to every package.' },
+  { k: 'Revisions', v: 'Two rounds included on every edit, except restaurant and local business reel packages, which include one round of small tweaks. Extra rounds are charged.' },
   { k: 'Delivery', v: 'Short reels and edits in 48 hours to a few days. Real estate in about 48 hours. Event highlight films in about a week. Weddings in about 4 to 6 weeks.' },
   { k: 'Usage', v: 'We may post the finished work on our portfolio and social pages, with your permission.' },
   { k: 'Travel', v: 'Outside Ottawa and Gatineau, travel is quoted separately.' },
@@ -167,7 +208,7 @@ export const TESTIMONIALS = []
 // tabs: list of tab ids, or { id, only: [pkgIds] } to show a slice of a tab.
 export const MAIN_PAGE = {
   videos: ['football', 'prewedding', 'realestate'],
-  tabs: ['realestate', 'events', 'storytelling', 'people', 'weddings', 'editing'],
+  tabs: ['realestate', 'events', 'storytelling', 'people', 'weddings', 'local', 'marketing', 'editing'],
 }
 
 export const AUDIENCES = {
@@ -196,7 +237,7 @@ export const AUDIENCES = {
   restaurants: {
     headline: 'Content that fills tables',
     videos: ['restTiktok', 'restProcess', 'restBts'],
-    tabs: [{ id: 'people', only: ['pp3', 'pp4'] }],
+    tabs: ['local', 'marketing'],
   },
   editing: {
     headline: 'Editing only. You shoot, we cut.',
